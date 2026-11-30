@@ -1,0 +1,991 @@
+
+
+     JSBSim Flight Dynamics Model v1.1.14 Nov  4 2023 17:44:05
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+[4mReading Aircraft Configuration File[24m: [1mglobal5000[22m
+                            Version: [1m2.0[22m
+
+
+[1mThis aircraft model is an [31mALPHA[0m[1m release!!!
+
+[0mThis aircraft model may not even properly load, and probably will not fly as expected.
+
+[31m[1mUse this model for development purposes ONLY!!![22m[0m
+
+  Description:   File created with Aeromatic
+  Model Author:  Aeromatic v 0.96 and fixed bugs Guilherme Lima da Silva
+  Creation Date: 2021-05-17
+  Version:       $Revision: 1.20 $
+
+  Aircraft Metrics:
+    WingArea: 1022
+    WingSpan: 93
+    Incidence: 2
+    Chord: 10.99
+    H. Tail Area: 245
+    H. Tail Arm: 31
+    V. Tail Area: 186
+    V. Tail Arm: 13
+    Eyepoint (x, y, z): 81.4 , -30 , 70
+    Ref Pt (x, y, z): 790.8 , 0 , 0
+    Visual Ref Pt (x, y, z): 0 , 0 , 0
+
+  Mass and Balance:
+    baseIxx: 238070 slug-ft2
+    baseIyy: 589404 slug-ft2
+    baseIzz: 834676 slug-ft2
+    baseIxy: -0 slug-ft2
+    baseIxz: 0 slug-ft2
+    baseIyz: -0 slug-ft2
+    Empty Weight: 48235 lbm
+    CG (x, y, z): 790.82 , 0 , -29.07
+    Point Mass Object: 7586 lbs. at X, Y, Z (in.): 790.8  0  -29.07
+
+  Ground Reactions: 
+    BOGEY NOSE
+      Location: 151.16 , 0 , -139.54
+      Spring Constant:  26310
+      Damping Constant: 13155 (linear)
+      Rebound Damping Constant: 13155 (linear)
+      Dynamic Friction: 0.5
+      Static Friction:  0.8
+      Rolling Friction: 0.02
+      Steering Type:    STEERABLE
+      Grouping:         NONE
+      Max Steer Angle:  5
+      Retractable:      1
+    BOGEY LEFT_MAIN
+      Location: 822.43 , -100.44 , -139.54
+      Spring Constant:  87700
+      Damping Constant: 43850 (linear)
+      Rebound Damping Constant: 43850 (linear)
+      Dynamic Friction: 0.5
+      Static Friction:  0.8
+      Rolling Friction: 0.02
+      Steering Type:    FIXED
+      Grouping:         LEFT
+      Max Steer Angle:  0
+      Retractable:      1
+    BOGEY RIGHT_MAIN
+      Location: 822.43 , 100.44 , -139.54
+      Spring Constant:  87700
+      Damping Constant: 43850 (linear)
+      Rebound Damping Constant: 43850 (linear)
+      Dynamic Friction: 0.5
+      Static Friction:  0.8
+      Rolling Friction: 0.02
+      Steering Type:    FIXED
+      Grouping:         RIGHT
+      Max Steer Angle:  0
+      Retractable:      1
+    STRUCTURE LEFT_WING
+      Location: 790.8 , -46.5 , -29.07
+      Spring Constant:  87700
+      Damping Constant: 87700 (linear)
+      Rebound Damping Constant: 87700 (linear)
+      Dynamic Friction: 1
+      Static Friction:  1
+    STRUCTURE RIGHT_WING
+      Location: 790.8 , 46.5 , -29.07
+      Spring Constant:  87700
+      Damping Constant: 87700 (linear)
+      Rebound Damping Constant: 87700 (linear)
+      Dynamic Friction: 1
+      Static Friction:  1
+
+  Propulsion:
+      FUEL tank holds 8097.63 lbs. FUEL
+      currently at 100% of maximum capacity
+      Tank location (X, Y, Z): 790.8, 0, -29.07
+      Effective radius: 0 inches
+      Initial temperature: -9999 Fahrenheit
+      Priority: 1
+      FUEL tank holds 8097.63 lbs. FUEL
+      currently at 100% of maximum capacity
+      Tank location (X, Y, Z): 790.8, 0, -29.07
+      Effective radius: 0 inches
+      Initial temperature: -9999 Fahrenheit
+      Priority: 1
+      FUEL tank holds 8097.63 lbs. FUEL
+      currently at 100% of maximum capacity
+      Tank location (X, Y, Z): 790.8, 0, -29.07
+      Effective radius: 0 inches
+      Initial temperature: -9999 Fahrenheit
+      Priority: 1
+    2 dimensional table with 6 rows, 8 columns.
+		-10000.0000	0.0000	10000.0000	20000.0000	30000.0000	40000.0000	50000.0000	60000.0000	
+	0.0000	0.0430	0.0488	0.0528	0.0694	0.0899	0.1183	0.1467	0.0000	
+	0.2000	0.0500	0.0501	0.0335	0.0544	0.0797	0.1049	0.1342	0.0000	
+	0.4000	0.0040	0.0047	0.0020	0.0272	0.0595	0.0891	0.1203	0.0000	
+	0.6000	0.0000	0.0000	0.0000	0.0000	0.0276	0.0718	0.1073	0.0000	
+	0.8000	0.0000	0.0000	0.0000	0.0000	0.0474	0.0868	0.0900	0.0000	
+	1.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0552	0.0800	0.0000	
+    Function: propulsion/engine[0]/IdleThrust
+    2 dimensional table with 8 rows, 8 columns.
+		-10000.0000	0.0000	10000.0000	20000.0000	30000.0000	40000.0000	50000.0000	60000.0000	
+	0.0000	1.2600	1.0000	0.7400	0.5340	0.3720	0.2410	0.1490	0.0000	
+	0.2000	1.1710	0.9340	0.6970	0.5060	0.3550	0.2310	0.1430	0.0000	
+	0.4000	1.1500	0.9210	0.6920	0.5060	0.3570	0.2330	0.1450	0.0000	
+	0.6000	1.1810	0.9510	0.7210	0.5320	0.3780	0.2480	0.1540	0.0000	
+	0.8000	1.2580	1.0200	0.7820	0.5820	0.4170	0.2750	0.1700	0.0000	
+	1.0000	1.3690	1.1200	0.8710	0.6510	0.4750	0.3150	0.1950	0.0000	
+	1.2000	1.4850	1.2300	0.9750	0.7440	0.5450	0.3640	0.2250	0.0000	
+	1.4000	1.5941	1.3400	1.0860	0.8450	0.6280	0.4240	0.2630	0.0000	
+    Function: propulsion/engine[0]/MilThrust
+      X = 1102.8000
+      Y = -20.0000
+      Z = 0.0000
+      Pitch = 0.0000 degrees
+      Yaw = 0.0000 degrees
+    2 dimensional table with 6 rows, 8 columns.
+		-10000.0000	0.0000	10000.0000	20000.0000	30000.0000	40000.0000	50000.0000	60000.0000	
+	0.0000	0.0430	0.0488	0.0528	0.0694	0.0899	0.1183	0.1467	0.0000	
+	0.2000	0.0500	0.0501	0.0335	0.0544	0.0797	0.1049	0.1342	0.0000	
+	0.4000	0.0040	0.0047	0.0020	0.0272	0.0595	0.0891	0.1203	0.0000	
+	0.6000	0.0000	0.0000	0.0000	0.0000	0.0276	0.0718	0.1073	0.0000	
+	0.8000	0.0000	0.0000	0.0000	0.0000	0.0474	0.0868	0.0900	0.0000	
+	1.0000	0.0000	0.0000	0.0000	0.0000	0.0000	0.0552	0.0800	0.0000	
+    Function: propulsion/engine[1]/IdleThrust
+    2 dimensional table with 8 rows, 8 columns.
+		-10000.0000	0.0000	10000.0000	20000.0000	30000.0000	40000.0000	50000.0000	60000.0000	
+	0.0000	1.2600	1.0000	0.7400	0.5340	0.3720	0.2410	0.1490	0.0000	
+	0.2000	1.1710	0.9340	0.6970	0.5060	0.3550	0.2310	0.1430	0.0000	
+	0.4000	1.1500	0.9210	0.6920	0.5060	0.3570	0.2330	0.1450	0.0000	
+	0.6000	1.1810	0.9510	0.7210	0.5320	0.3780	0.2480	0.1540	0.0000	
+	0.8000	1.2580	1.0200	0.7820	0.5820	0.4170	0.2750	0.1700	0.0000	
+	1.0000	1.3690	1.1200	0.8710	0.6510	0.4750	0.3150	0.1950	0.0000	
+	1.2000	1.4850	1.2300	0.9750	0.7440	0.5450	0.3640	0.2250	0.0000	
+	1.4000	1.5941	1.3400	1.0860	0.8450	0.6280	0.4240	0.2630	0.0000	
+    Function: propulsion/engine[1]/MilThrust
+      X = 1102.8000
+      Y = 20.0000
+      Z = 0.0000
+      Pitch = 0.0000 degrees
+      Yaw = 0.0000 degrees
+
+    Declared properties
+
+      guidance/target_wp_latitude_rad (initial value: 0.0000)
+
+      guidance/target_wp_longitude_rad (initial value: 0.0000)
+
+      navigation/actual-heading-rad (initial value: 0.0000)
+
+      guidance/specified-heading-rad (initial value: 0.0000)
+
+      guidance/heading-selector-switch (initial value: 0.0000)
+
+
+  System: GNC Utilities
+
+[1m[34m    Channel [22mGuidance Waypoint Heading Director[0m
+
+    Loading Component "guidance/wp-heading-rad" of type: WAYPOINT_HEADING
+
+    Loading Component "guidance/wp-distance" of type: WAYPOINT_DISTANCE
+
+    Loading Component "guidance/wp-heading-deg" of type: PURE_GAIN
+      INPUT: wp-heading-rad
+      GAIN: constant value 57.300000
+      OUTPUT: wp-heading-deg
+
+[1m[34m    Channel [22mIncluded Angle to Heading[0m
+
+    Loading Component "guidance/selected_target_heading" of type: SWITCH
+      Switch default value is: wp-heading-rad
+      Switch takes test 1 value (specified-heading-rad)
+      if all of the following are true: {
+        heading-selector-switch eq constant value 1.000000
+      }
+      OUTPUT: selected_target_heading
+
+    Loading Component "guidance/angle-to-heading-rad" of type: ANGLE
+
+    Declared properties
+
+      ap/roll-attitude-mode (initial value: 0.0000)
+
+      ap/autopilot-roll-on (initial value: 0.0000)
+
+      guidance/roll-angle-limit (initial value: 0.5240)
+
+      guidance/roll-rate-limit (initial value: 0.1740)
+
+      ap/roll-angle-saturation (initial value: 0.0000)
+
+
+    Overriding properties
+
+      Overriding value for property guidance/roll-angle-limit
+       (old value: 0.5240  new value: 0.5230)
+
+      Overriding value for property guidance/roll-rate-limit
+       (old value: 0.1740  new value: 0.1740)
+
+
+  System: Autopilot
+
+[1m[34m    Channel [22mHeading Hold[0m
+
+    Loading Component "ap/roll-control-autopilot-on" of type: SWITCH
+      Switch default value is: constant value 0.000000
+      Switch takes test 1 value (constant value 1.000000)
+      if all of the following are true: {
+        autopilot-roll-on ne constant value 0.000000
+      }
+      OUTPUT: roll-control-autopilot-on
+
+    Loading Component "ap/roll-autopilot-windup-trigger" of type: SWITCH
+      Switch default value is: constant value 1.000000
+      Switch takes test 1 value (constant value 1.000000)
+      if all of the following are true: {
+        roll-angle-saturation ne constant value 0.000000
+      }
+      Switch takes test 2 value (constant value 0.000000)
+      if all of the following are true: {
+        roll-control-autopilot-on gt constant value 0.000000
+      }
+      OUTPUT: roll-autopilot-windup-trigger
+
+    Loading Component "ap/limited-roll-angle-rad" of type: PURE_GAIN
+      Minimum limit: -roll-angle-limit
+      Maximum limit: roll-angle-limit
+      INPUT: angle-to-heading-rad
+      GAIN: constant value 1.000000
+      OUTPUT: limited-roll-angle-rad
+
+    Loading Component "ap/roll-attitude-selector" of type: SWITCH
+      Switch default value is: constant value 0.000000
+      Switch takes test 1 value (limited-roll-angle-rad)
+      if all of the following are true: {
+        roll-attitude-mode eq constant value 1.000000
+      }
+      OUTPUT: roll-attitude-selector
+
+    Loading Component "ap/limited-roll-angle-error" of type: SUMMER
+      INPUTS: 
+       roll-attitude-selector
+       -phi-rad
+      OUTPUT: limited-roll-angle-error
+
+    Loading Component "ap/roll-rate-pid-control" of type: PID
+      Minimum limit: -roll-rate-limit
+      Maximum limit: roll-rate-limit
+      INPUT: limited-roll-angle-error
+      OUTPUT: roll-rate-pid-control
+
+    Loading Component "ap/total-limited-roll-rate" of type: PURE_GAIN
+      INPUT: roll-rate-limit
+      GAIN: constant value 2.000000
+      OUTPUT: total-limited-roll-rate
+
+    Loading Component "ap/roll-rate-saturation" of type: DEADBAND
+      INPUT: roll-rate-pid-control
+      DEADBAND WIDTH: total-limited-roll-rate
+      GAIN: 1.0000
+      OUTPUT: roll-rate-saturation
+
+    Loading Component "ap/limited-roll-rate-error" of type: SUMMER
+      INPUTS: 
+       roll-rate-pid-control
+       -p-aero-rad_sec
+      OUTPUT: limited-roll-rate-error
+
+    Loading Component "ap/roll-command-pid-control" of type: PID
+      INPUT: limited-roll-rate-error
+      OUTPUT: roll-command-pid-control
+
+    Loading Component "ap/roll-cmd-smoother" of type: LAG_FILTER
+      INPUT: roll-command-pid-control
+      C[1]: constant value 100.000000
+      OUTPUT: roll-cmd-smoother
+
+    Loading Component "ap/roll-cmd-norm-output" of type: SWITCH
+      Switch default value is: constant value 0.000000
+      Switch takes test 1 value (roll-cmd-smoother)
+      if all of the following are true: {
+        roll-control-autopilot-on ne constant value 0.000000
+      }
+      OUTPUT: roll-cmd-norm-output
+
+    Loading Component "ap/roll-command-selector-steering" of type: SWITCH
+      Switch default value is: constant value 0.000000
+      Switch takes test 1 value (roll-cmd-norm-output)
+      if all of the following are true: {
+        roll-control-autopilot-on == constant value 1.000000
+        WOW == constant value 1.000000
+      }
+      OUTPUT: steer-cmd-norm
+      OUTPUT: roll-command-selector-steering
+
+    Declared properties
+
+      ap/attitude_hold (initial value: 0.0000)
+
+      ap/altitude_hold (initial value: 0.0000)
+
+      ap/heading_hold (initial value: 0.0000)
+
+      ap/altitude_setpoint (initial value: 0.0000)
+
+      ap/heading_setpoint (initial value: 0.0000)
+
+      ap/aileron_cmd (initial value: 0.0000)
+
+      ap/elevator_cmd (initial value: 0.0000)
+
+      ap/airspeed_setpoint (initial value: 0.0000)
+
+      ap/airspeed_hold (initial value: 0.0000)
+
+      ap/throttle-cmd-norm (initial value: 0.0000)
+
+      ap/alpha_setpoint (initial value: 0.0000)
+
+      ap/alpha_hold (initial value: 0.0000)
+
+      ap/hdg-roll-err-c1 (initial value: 0.5000)
+
+      ap/roll-pid-kp (initial value: 50.0000)
+
+      ap/roll-pid-ki (initial value: 5.0000)
+
+      ap/roll-pid-kd (initial value: 17.0000)
+
+
+  Autopilot: Global5000 Autopilot
+
+[1m[34m    Channel [22mRoll wing leveler[0m
+
+    Loading Component "fcs/attitude/sensor/phi-rad" of type: SENSOR
+      Frame delay: 240 frames (2.0000 sec)
+      INPUT: phi-rad
+      Quantized output (property: attitude/sensor/quantized/phi-rad)
+        Bits: 12
+        Min value: -3.1416
+        Max value: 3.1416
+          (span: 6.2832, granularity: 0.0015)
+      Bias: 0.0010
+      Sensor lag: 0.5000
+      Noise variance (percent): 0.0500
+      Random noise is gaussian distributed.
+      OUTPUT: phi-rad
+
+    Loading Component "fcs/wing-leveler-ap-on-off" of type: SWITCH
+      Switch default value is: constant value -1.000000
+      Switch takes test 1 value (constant value 0.000000)
+      if all of the following are true: {
+        attitude_hold == constant value 1.000000
+      }
+      OUTPUT: wing-leveler-ap-on-off
+
+    Loading Component "fcs/roll-ap-error-pid" of type: PID
+      INPUT: phi-rad
+      OUTPUT: roll-ap-error-pid
+
+    Loading Component "fcs/roll-ap-autoswitch" of type: SWITCH
+      Switch default value is: constant value 0.000000
+      Switch takes test 1 value (-roll-ap-error-pid)
+      if all of the following are true: {
+        attitude_hold == constant value 1.000000
+      }
+      OUTPUT: roll-ap-autoswitch
+
+[1m[34m    Channel [22mRoll heading hold[0m
+
+    Loading Component "fcs/heading-true-degrees" of type: PURE_GAIN
+      INPUT: heading-true-rad
+      GAIN: constant value 57.300000
+      OUTPUT: heading-true-degrees
+
+    Loading Component "fcs/heading-error" of type: SUMMER
+      INPUTS: 
+       -heading-true-degrees
+       heading_setpoint
+      OUTPUT: heading-error
+
+    Loading Component "fcs/heading-error-bias-switch" of type: SWITCH
+      Switch default value is: constant value 0.000000
+      Switch takes test 1 value (constant value 360.000000)
+      if all of the following are true: {
+        heading-error lt constant value -180.000000
+      }
+      Switch takes test 2 value (constant value -360.000000)
+      if all of the following are true: {
+        heading-error gt constant value 180.000000
+      }
+      OUTPUT: heading-error-bias-switch
+
+    Loading Component "fcs/heading-corrected" of type: SUMMER
+      Minimum limit: constant value -30.000000
+      Maximum limit: constant value 30.000000
+      INPUTS: 
+       heading-error-bias-switch
+       heading-error
+      OUTPUT: heading-corrected
+
+    Loading Component "fcs/heading-command" of type: PURE_GAIN
+      INPUT: heading-corrected
+      GAIN: constant value 0.017450
+      OUTPUT: heading-command
+
+    Loading Component "fcs/heading-roll-error-lag" of type: LAG_FILTER
+      INPUT: heading-command
+      C[1] is the value of property: hdg-roll-err-c1
+      OUTPUT: heading-roll-error-lag
+
+    Loading Component "fcs/heading-roll-error" of type: SUMMER
+      INPUTS: 
+       heading-roll-error-lag
+       -phi-rad
+      OUTPUT: heading-roll-error
+
+    Loading Component "fcs/heading-roll-error-switch" of type: SWITCH
+      Switch default value is: constant value 0.000000
+      Switch takes test 1 value (heading-roll-error)
+      if all of the following are true: {
+        heading_hold == constant value 1.000000
+      }
+      OUTPUT: heading-roll-error-switch
+
+    Loading Component "fcs/heading-pi-controller" of type: PID
+      INPUT: heading-roll-error-switch
+      OUTPUT: heading-pi-controller
+
+    Loading Component "fcs/roll-command-selector" of type: SWITCH
+      Switch default value is: constant value 0.000000
+      Switch takes test 1 value (heading-pi-controller)
+      if all of the following are true: {
+        heading_hold == constant value 1.000000
+        WOW == constant value 0.000000
+      }
+      Switch takes test 2 value (roll-ap-autoswitch)
+      if all of the following are true: {
+        attitude_hold == constant value 1.000000
+        WOW == constant value 0.000000
+      }
+      OUTPUT: aileron_cmd
+      OUTPUT: roll-command-selector
+
+[1m[34m    Channel [22mPitch altitude hold[0m
+
+    Loading Component "fcs/altitude-error" of type: SUMMER
+      Minimum limit: constant value -100.000000
+      Maximum limit: constant value 100.000000
+      INPUTS: 
+       altitude_setpoint
+       -h-agl-ft
+      OUTPUT: altitude-error
+
+    Loading Component "fcs/alt-error-lag" of type: LAG_FILTER
+      INPUT: altitude-error
+      C[1]: constant value 1.000000
+      OUTPUT: alt-error-lag
+
+    Loading Component "fcs/hdot-command" of type: SCHEDULED_GAIN
+    1 dimensional table with 13 rows.
+	0.0000	0.1200	
+	1000.0000	0.1100	
+	2000.0000	0.1000	
+	3000.0000	0.0960	
+	4000.0000	0.0930	
+	5000.0000	0.0860	
+	6000.0000	0.0780	
+	7000.0000	0.0690	
+	8000.0000	0.0610	
+	9000.0000	0.0530	
+	10000.0000	0.0450	
+	11000.0000	0.0370	
+	12000.0000	0.0280	
+      INPUT: alt-error-lag
+      GAIN: constant value 1.000000
+      OUTPUT: hdot-command
+      Scheduled by table: 
+    1 dimensional table with 13 rows.
+	0.0000	0.1200	
+	1000.0000	0.1100	
+	2000.0000	0.1000	
+	3000.0000	0.0960	
+	4000.0000	0.0930	
+	5000.0000	0.0860	
+	6000.0000	0.0780	
+	7000.0000	0.0690	
+	8000.0000	0.0610	
+	9000.0000	0.0530	
+	10000.0000	0.0450	
+	11000.0000	0.0370	
+	12000.0000	0.0280	
+
+    Loading Component "fcs/hdot-error" of type: SUMMER
+      INPUTS: 
+       hdot-command
+       -h-dot-fps
+      OUTPUT: hdot-error
+
+    Loading Component "fcs/ap-alt-hold-switch" of type: SWITCH
+      Switch default value is: constant value 0.000000
+      Switch takes test 1 value (hdot-error)
+      if all of the following are true: {
+        altitude_hold == constant value 1.000000
+      }
+      OUTPUT: ap-alt-hold-switch
+
+    Loading Component "fcs/windup-trigger" of type: DEADBAND
+      INPUT: elevator-pos-deg
+      DEADBAND WIDTH: constant value 46.000000
+      GAIN: 1.0000
+      OUTPUT: windup-trigger
+
+    Loading Component "fcs/altitude-hold-pid" of type: PID
+      Minimum limit: constant value -1.000000
+      Maximum limit: constant value 1.000000
+      INPUT: ap-alt-hold-switch
+      OUTPUT: altitude-hold-pid
+
+    Loading Component "fcs/elevator" of type: PURE_GAIN
+      INPUT: altitude-hold-pid
+      GAIN: constant value -1.000000
+      OUTPUT: elevator_cmd
+      OUTPUT: elevator
+
+[1m[34m    Channel [22mAlpha hold[0m
+
+    Loading Component "aero/alpha-error" of type: SUMMER
+      Minimum limit: constant value -5.000000
+      Maximum limit: constant value 5.000000
+      INPUTS: 
+       alpha_setpoint
+       -alpha-deg
+      OUTPUT: alpha-error
+
+    Loading Component "aero/ap-alpha-hold-switch" of type: SWITCH
+      Switch default value is: constant value 0.000000
+      Switch takes test 1 value (alpha-error)
+      if all of the following are true: {
+        alpha_hold == constant value 1.000000
+      }
+      OUTPUT: ap-alpha-hold-switch
+
+    Loading Component "aero/alpha-hold-pid" of type: PID
+      Minimum limit: constant value 0.000000
+      Maximum limit: constant value 1.000000
+      INPUT: ap-alpha-hold-switch
+      OUTPUT: alpha-hold-pid
+
+    Loading Component "ap/throttle-cmd" of type: SWITCH
+      Switch default value is: constant value 0.000000
+      Switch takes test 1 value (alpha-hold-pid)
+      if all of the following are true: {
+        alpha_hold == constant value 1.000000
+      }
+      OUTPUT: throttle-cmd
+
+    Loading Component "fcs/throttle-pos-norm[0]" of type: SUMMER
+      Minimum limit: constant value 0.000000
+      Maximum limit: constant value 1.000000
+      INPUTS: 
+       throttle-cmd-norm
+       -throttle-cmd
+      OUTPUT: throttle-pos-norm
+
+    Loading Component "fcs/throttle-pos-norm[1]" of type: SUMMER
+      Minimum limit: constant value 0.000000
+      Maximum limit: constant value 1.000000
+      INPUTS: 
+       throttle-cmd-norm
+       -throttle-cmd
+      OUTPUT: throttle-pos-norm
+
+    Declared properties
+
+      fcs/yaw-damper-enable (initial value: 1.0000)
+
+
+  FCS: FCS: global5000
+
+[1m[34m    Channel [22mPitch[0m
+
+    Loading Component "Pitch Trim Sum" of type: SUMMER
+      Minimum limit: constant value -1.000000
+      Maximum limit: constant value 1.000000
+      INPUTS: 
+       elevator_cmd
+       elevator-cmd-norm
+       pitch-trim-cmd-norm
+      OUTPUT: pitch-trim-sum
+
+    Loading Component "Elevator Control" of type: AEROSURFACE_SCALE
+      INPUT: pitch-trim-sum
+      GAIN: constant value 1.000000
+      OUTPUT: elevator-pos-rad
+      OUTPUT: elevator-control
+      In/Out Mapping:
+        Input MIN: -1.0000
+        Input MAX: 1.0000
+        Output MIN: -0.3500
+        Output MAX: 0.3500
+
+    Loading Component "elevator normalization" of type: AEROSURFACE_SCALE
+      INPUT: elevator-pos-rad
+      GAIN: constant value 1.000000
+      OUTPUT: elevator-pos-norm
+      OUTPUT: elevator-normalization
+      In/Out Mapping:
+        Input MIN: -0.3500
+        Input MAX: 0.3500
+        Output MIN: -1.0000
+        Output MAX: 1.0000
+
+[1m[34m    Channel [22mRoll[0m
+
+    Loading Component "Roll Trim Sum" of type: SUMMER
+      Minimum limit: constant value -1.000000
+      Maximum limit: constant value 1.000000
+      INPUTS: 
+       aileron-cmd-norm
+       roll-trim-cmd-norm
+      OUTPUT: roll-trim-sum
+
+    Loading Component "Left Aileron Control" of type: AEROSURFACE_SCALE
+      INPUT: roll-trim-sum
+      GAIN: constant value 1.000000
+      OUTPUT: left-aileron-pos-rad
+      OUTPUT: left-aileron-control
+      In/Out Mapping:
+        Input MIN: -1.0000
+        Input MAX: 1.0000
+        Output MIN: -0.3500
+        Output MAX: 0.3500
+
+    Loading Component "Right Aileron Control" of type: AEROSURFACE_SCALE
+      INPUT: roll-trim-sum
+      GAIN: constant value 1.000000
+      OUTPUT: right-aileron-pos-rad
+      OUTPUT: right-aileron-control
+      In/Out Mapping:
+        Input MIN: -1.0000
+        Input MAX: 1.0000
+        Output MIN: -0.3500
+        Output MAX: 0.3500
+
+    Loading Component "left aileron normalization" of type: AEROSURFACE_SCALE
+      INPUT: left-aileron-pos-rad
+      GAIN: constant value 1.000000
+      OUTPUT: left-aileron-pos-norm
+      OUTPUT: left-aileron-normalization
+      In/Out Mapping:
+        Input MIN: -0.3500
+        Input MAX: 0.3500
+        Output MIN: -1.0000
+        Output MAX: 1.0000
+
+    Loading Component "right aileron normalization" of type: AEROSURFACE_SCALE
+      INPUT: right-aileron-pos-rad
+      GAIN: constant value 1.000000
+      OUTPUT: right-aileron-pos-norm
+      OUTPUT: right-aileron-normalization
+      In/Out Mapping:
+        Input MIN: -0.3500
+        Input MAX: 0.3500
+        Output MIN: -1.0000
+        Output MAX: 1.0000
+
+[1m[34m    Channel [22mYaw[0m
+
+    Loading Component "Rudder Command Sum" of type: SUMMER
+      Minimum limit: constant value -1.000000
+      Maximum limit: constant value 1.000000
+      INPUTS: 
+       rudder-cmd-norm
+       yaw-trim-cmd-norm
+      OUTPUT: rudder-command-sum
+
+    Loading Component "Yaw Damper Rate" of type: SCHEDULED_GAIN
+    1 dimensional table with 2 rows.
+	30.0000	0.0000	
+	60.0000	2.0000	
+      INPUT: r-aero-rad_sec
+      GAIN: yaw-damper-enable
+      OUTPUT: yaw-damper-rate
+      Scheduled by table: 
+    1 dimensional table with 2 rows.
+	30.0000	0.0000	
+	60.0000	2.0000	
+
+    Loading Component "Rudder Sum" of type: SUMMER
+      Minimum limit: constant value -1.100000
+      Maximum limit: constant value 1.100000
+      INPUTS: 
+       rudder-command-sum
+       yaw-damper-rate
+      OUTPUT: rudder-sum
+
+    Loading Component "Rudder Control" of type: AEROSURFACE_SCALE
+      INPUT: rudder-sum
+      GAIN: constant value 1.000000
+      OUTPUT: rudder-pos-rad
+      OUTPUT: rudder-control
+      In/Out Mapping:
+        Input MIN: -1.1000
+        Input MAX: 1.1000
+        Output MIN: -0.3500
+        Output MAX: 0.3500
+
+    Loading Component "rudder normalization" of type: AEROSURFACE_SCALE
+      INPUT: rudder-pos-rad
+      GAIN: constant value 1.000000
+      OUTPUT: rudder-pos-norm
+      OUTPUT: rudder-normalization
+      In/Out Mapping:
+        Input MIN: -0.3500
+        Input MAX: 0.3500
+        Output MIN: -1.0000
+        Output MAX: 1.0000
+
+[1m[34m    Channel [22mFlaps[0m
+
+    Loading Component "Flaps Control" of type: KINEMATIC
+      INPUT: flap-cmd-norm
+      DETENTS: 3
+        0.0000 0.0000
+        15.0000 4.0000
+        30.0000 3.0000
+      OUTPUT: flap-pos-deg
+      OUTPUT: flaps-control
+
+    Loading Component "flap normalization" of type: AEROSURFACE_SCALE
+      INPUT: flap-pos-deg
+      GAIN: constant value 1.000000
+      OUTPUT: flap-pos-norm
+      OUTPUT: flap-normalization
+      In/Out Mapping:
+        Input MIN: 0.0000
+        Input MAX: 30.0000
+        Output MIN: 0.0000
+        Output MAX: 1.0000
+
+[1m[34m    Channel [22mLanding Gear[0m
+
+    Loading Component "Gear Control" of type: KINEMATIC
+      INPUT: gear-cmd-norm
+      DETENTS: 2
+        0.0000 0.0000
+        1.0000 5.0000
+      OUTPUT: gear-pos-norm
+      OUTPUT: gear-control
+
+[1m[34m    Channel [22mSpeedbrake[0m
+
+    Loading Component "Speedbrake Control" of type: KINEMATIC
+      INPUT: speedbrake-cmd-norm
+      DETENTS: 2
+        0.0000 0.0000
+        1.0000 1.0000
+      OUTPUT: speedbrake-pos-norm
+      OUTPUT: speedbrake-control
+    1 dimensional table with 10 rows.
+	0.0000	0.0480	
+	0.1000	0.5150	
+	0.1500	0.6290	
+	0.2000	0.7090	
+	0.3000	0.8150	
+	0.4000	0.8820	
+	0.5000	0.9280	
+	0.6000	0.9620	
+	0.7000	0.9880	
+	0.8000	1.0000	
+    Function: aero/function/kCDge
+    1 dimensional table with 13 rows.
+	0.0000	1.2030	
+	0.1000	1.1270	
+	0.1500	1.0900	
+	0.2000	1.0730	
+	0.3000	1.0460	
+	0.4000	1.0280	
+	0.5000	1.0190	
+	0.6000	1.0130	
+	0.7000	1.0080	
+	0.8000	1.0060	
+	0.9000	1.0030	
+	1.0000	1.0020	
+	1.1000	1.0000	
+    Function: aero/function/kCLge
+    1 dimensional table with 2 rows.
+	0.0000	1.0000	
+	0.1000	0.8500	
+    Function: aero/function/kCLsb
+    1 dimensional table with 2 rows.
+	0.0000	1.0000	
+	0.1000	0.6000	
+    Function: aero/function/kCLsp
+
+  Aerodynamics (Lift|Side|Drag axes):
+
+    1 dimensional table with 4 rows.
+	-0.2000	-0.8800	
+	0.0000	0.0000	
+	0.2300	1.0000	
+	0.6000	0.8800	
+    Function: aero/force/Lift_alpha
+    Function: aero/force/Lift_flap
+    Function: aero/force/Lift_speedbrake
+    Function: aero/force/Lift_elevator
+    1 dimensional table with 5 rows.
+	-1.5700	1.5040	
+	-0.2600	0.0300	
+	0.0000	0.0240	
+	0.2600	0.0300	
+	1.5700	1.5040	
+    Function: aero/force/Drag_basic
+    Function: aero/force/Drag_induced
+    1 dimensional table with 4 rows.
+	0.0000	0.0000	
+	0.7900	0.0000	
+	1.1000	0.0230	
+	1.8000	0.0150	
+    Function: aero/force/Drag_mach
+    Function: aero/force/Drag_flap
+    Function: aero/force/Drag_gear
+    Function: aero/force/Drag_speedbrake
+    1 dimensional table with 5 rows.
+	-1.5700	1.2300	
+	-0.2600	0.0500	
+	0.0000	0.0000	
+	0.2600	0.0500	
+	1.5700	1.2300	
+    Function: aero/force/Drag_beta
+    Function: aero/force/Drag_elevator
+    Function: aero/force/Side_beta
+    Function: aero/moment/Roll_beta
+    Function: aero/moment/Roll_damp
+    Function: aero/moment/Roll_yaw
+    Function: aero/moment/Roll_aileron
+    Function: aero/moment/Roll_rudder
+    Function: aero/moment/Pitch_alpha
+    1 dimensional table with 2 rows.
+	0.0000	-1.2000	
+	2.0000	-0.3000	
+    Function: aero/moment/Pitch_elevator
+    Function: aero/moment/Pitch_damp
+    Function: aero/moment/Pitch_alphadot
+    Function: aero/moment/Yaw_beta
+    Function: aero/moment/Yaw_damp
+    Function: aero/moment/Yaw_rudder
+    Function: aero/moment/Yaw_aileron
+
+  Output data set: 0  
+FGPropertyManager::GetNode() No node found for aero/coefficient/CLalpha
+
+In file /home/dantopa/repos-isomer/github/bvr_sim/bvr_sim/resources/jsbsim/aircraft/global5000/global5000.xml: line 917
+[31m[1m
+  No property by the name aero/coefficient/CLalpha has been defined. This property will 
+  not be logged. You should check your configuration file.[0m
+
+Script: "Trim in Cruise configuration"
+  begins at 0.0000 seconds and runs to 2.0082 seconds with dt = 0.008333 (121.000000 Hz)
+
+Local property: notify-time-trigger = 0.000000
+Event 0 (Trim):
+  When first triggered, executes once  if all of the following are true: {
+    sim-time-sec ge constant value 0.000000
+  }
+  Actions taken:
+    {
+      set ic/vc-kts to 161.250000 (constant via step)
+      set ic/h-sl-ft to 30000.000000 (constant via step)
+      set simulation/do_simple_trim to 1.000000 (constant via step)
+    }
+
+Event 1 (Repeating Notify):
+  Whenever triggered, executes once  if all of the following are true: {
+    sim-time-sec >= notify-time-trigger
+    trim-completed eq constant value 1.000000
+  }
+  Actions taken:
+    {
+      set simulation/notify-time-trigger to 1.000000 (delta via step)
+    }
+  Notifications:
+    {
+      h-agl-ft
+      mach
+      n2
+      n2
+      thrust-lbs
+      thrust-lbs
+      vc-kts
+      alpha-deg
+      frame
+    }
+
+    Propulsion parameters logged
+    Properties logged:
+      - alphadot-deg_sec
+      - betadot-deg_sec
+      - ve-kts
+      - vc-kts
+      - mach
+      - beta-deg
+      - alpha-deg
+      - vtrue-kts
+      - gear-cmd-norm
+      - h-agl-ft
+
+[34m[1m  Mass Properties Report (English units: lbf, in, slug-ft^2)[0m
+                                  [4m    Weight    CG-X    CG-Y    CG-Z         Ixx         Iyy         Izz         Ixy         Ixz         Iyz[24m
+[1m    Base Vehicle                  [22m   48235.0   790.8     0.0   -29.1    238070.0    589404.0    834676.0        -0.0         0.0        -0.0
+[1m0   Payload                       [22m    7586.0   790.8     0.0   -29.1         0.0         0.0         0.0        -0.0         0.0        -0.0
+[1m0   Fuel                          [22m   8097.63   790.8       0  -29.07           0           0           0
+[1m1   Fuel                          [22m   8097.63   790.8       0  -29.07           0           0           0
+[1m2   Fuel                          [22m   8097.63   790.8       0  -29.07           0           0           0
+    [4m                                                                                                                                        [24m
+[1m    Total:                           80113.9   790.8     0.0   -29.1    238070.0    589404.0    834676.0         0.0         0.0         0.0[22m
+
+[34m[1mEnd of vehicle configuration loading.
+-------------------------------------------------------------------------------[0m
+  Full Trim
+
+  Trim successful
+  Trim Results: 
+       Angle of Attack:  12.23  wdot:  2.18e-05 Tolerance: 1e-03  Passed
+              Throttle:   0.85  udot: -2.81e-04 Tolerance: 1e-03  Passed
+            Pitch Trim:  -0.49  qdot: -4.15e-10 Tolerance: 1e-04  Passed
+            Roll Angle:   0.00  vdot:  1.56e-14 Tolerance: 1e-03  Passed
+              Ailerons:  -0.00  pdot: -1.65e-16 Tolerance: 1e-04  Passed
+                Rudder:  -0.00  rdot:  3.31e-19 Tolerance: 1e-04  Passed
+
+[4m[1mRepeating Notify[22m[24m (Event 1) executed at time: [1m0.008333[22m
+    position/h-agl-ft = 30000.000000
+    velocities/mach = 0.439536
+    propulsion/engine[0]/n2 = 93.929206
+    propulsion/engine[1]/n2 = 93.929206
+    propulsion/engine[0]/thrust-lbs = 4353.622918
+    propulsion/engine[1]/thrust-lbs = 4353.622918
+    velocities/vc-kts = 161.250000
+    aero/alpha-deg = 12.233572
+    simulation/frame = 1.000000
+
+
+[4m[1mRepeating Notify[22m[24m (Event 1) executed at time: [1m1.008333[22m
+    position/h-agl-ft = 30000.004632
+    velocities/mach = 0.439535
+    propulsion/engine[0]/n2 = 93.929206
+    propulsion/engine[1]/n2 = 93.929206
+    propulsion/engine[0]/thrust-lbs = 4353.622910
+    propulsion/engine[1]/thrust-lbs = 4353.622910
+    velocities/vc-kts = 161.249757
+    aero/alpha-deg = 12.233555
+    simulation/frame = 121.000000
+
+JSBSim: 1.1.14
+Resource root: /home/dantopa/repos-isomer/github/bvr_sim/bvr_sim/resources/jsbsim
+Script: /home/dantopa/repos-isomer/github/bvr_sim/bvr_sim/resources/jsbsim/aircraft/global5000/scripts/trim-cruise.xml
+Completed integration steps: 240
+Final simulation time: 2.0083325299999926
+
+real	0m0.080s
+user	0m0.069s
+sys	0m0.011s
